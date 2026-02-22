@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX PERFORMANCE - 科学的アプローチで最短ボディメイク</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #0a0a0a;
+            --secondary-dark: #1a1a1a;
+            --accent-green: #00ff88;
+            --accent-orange: #ff6b35;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --gradient-primary: linear-gradient(135deg, #00ff88 0%, #00d4ff 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--primary-dark);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 3px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-green);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--text-primary);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--accent-green);
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(135deg, rgba(0, 255, 136, 0.1) 0%, rgba(0, 212, 255, 0.1) 100%),
+                radial-gradient(circle at 80% 20%, rgba(255, 107, 53, 0.15) 0%, transparent 50%),
+                linear-gradient(180deg, var(--primary-dark) 0%, var(--secondary-dark) 100%);
+            z-index: 0;
+        }
+
+        .hero-noise {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+            opacity: 0.5;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 5%;
+            width: 100%;
+        }
+
+        .hero-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3rem, 8vw, 7rem);
+            line-height: 1;
+            letter-spacing: 4px;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-title .highlight {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            font-weight: 300;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 3rem;
+            letter-spacing: 2px;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 4rem;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3.5rem;
+            color: var(--accent-green);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            letter-spacing: 1px;
+            margin-top: 0.5rem;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1.5rem;
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+
+        .btn {
+            padding: 1.2rem 3rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            background: var(--accent-green);
+            color: var(--primary-dark);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transition: width 0.6s ease, height 0.6s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        .btn-primary:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--text-primary);
+            color: var(--primary-dark);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 10rem 5%;
+            background: var(--secondary-dark);
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            text-align: center;
+            margin-bottom: 1rem;
+            letter-spacing: 4px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 5rem;
+            font-size: 1.1rem;
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.05) 0%, rgba(0, 212, 255, 0.05) 100%);
+            padding: 3rem 2rem;
+            border: 1px solid rgba(0, 255, 136, 0.1);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .feature-card:hover::before {
+            left: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-green);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .feature-description {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        /* Program Section */
+        .program {
+            padding: 10rem 5%;
+            background: var(--primary-dark);
+        }
+
+        .program-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .program-image {
+            width: 100%;
+            height: 600px;
+            background: 
+                linear-gradient(135deg, rgba(0, 255, 136, 0.3) 0%, rgba(0, 212, 255, 0.3) 100%),
+                var(--secondary-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .program-image::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 8rem;
+            content: '8 WEEKS';
+            color: rgba(255, 255, 255, 0.1);
+            letter-spacing: 10px;
+        }
+
+        .program-content h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 2rem;
+            letter-spacing: 4px;
+        }
+
+        .program-content p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .program-features {
+            list-style: none;
+            margin-bottom: 3rem;
+        }
+
+        .program-features li {
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.05rem;
+        }
+
+        .program-features li::before {
+            content: '✓';
+            color: var(--accent-green);
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        /* Results Section */
+        .results {
+            padding: 10rem 5%;
+            background: var(--secondary-dark);
+        }
+
+        .results-grid {
+            max-width: 1200px;
+            margin: 5rem auto 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .result-card {
+            background: var(--primary-dark);
+            border: 2px solid rgba(0, 255, 136, 0.2);
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .result-card:hover {
+            transform: scale(1.05);
+            border-color: var(--accent-green);
+        }
+
+        .result-metric {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 4rem;
+            color: var(--accent-green);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 10rem 5%;
+            background: var(--primary-dark);
+        }
+
+        .pricing-container {
+            max-width: 1200px;
+            margin: 5rem auto 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
+        }
+
+        .pricing-card {
+            background: var(--secondary-dark);
+            border: 2px solid rgba(0, 255, 136, 0.1);
+            padding: 3rem 2.5rem;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--accent-green);
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured::before {
+            content: 'MOST POPULAR';
+            position: absolute;
+            top: -15px;
+            right: 30px;
+            background: var(--accent-green);
+            color: var(--primary-dark);
+            padding: 0.5rem 1.5rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-green);
+        }
+
+        .pricing-card.featured:hover {
+            transform: translateY(-10px) scale(1.05);
+        }
+
+        .pricing-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .pricing-price {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3.5rem;
+            color: var(--accent-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-period {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features li {
+            padding: 0.75rem 0;
+            color: var(--text-secondary);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .pricing-features li::before {
+            content: '→ ';
+            color: var(--accent-green);
+            font-weight: bold;
+        }
+
+        /* CTA Section */
+        .final-cta {
+            padding: 10rem 5%;
+            background: 
+                linear-gradient(135deg, rgba(0, 255, 136, 0.1) 0%, rgba(0, 212, 255, 0.1) 100%),
+                var(--secondary-dark);
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3rem, 6vw, 5rem);
+            margin-bottom: 2rem;
+            letter-spacing: 4px;
+        }
+
+        .final-cta p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 1px solid rgba(0, 255, 136, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(10, 10, 10, 0.98);
+                flex-direction: column;
+                padding: 2rem 5%;
+                gap: 1.5rem;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .cta-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .program-container {
+                grid-template-columns: 1fr;
+            }
+
+            .program-image {
+                height: 400px;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .pricing-card.featured:hover {
+                transform: translateY(-10px) scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">APEX PERFORMANCE</a>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active">HOME</a></li>
+                <li><a href="program.html">PROGRAM</a></li>
+                <li><a href="trainers.html">TRAINERS</a></li>
+                <li><a href="pricing.html">PRICING</a></li>
+                <li><a href="results.html">RESULTS</a></li>
+                <li><a href="access.html">ACCESS</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background"></div>
+        <div class="hero-noise"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                データが導く<br>
+                <span class="highlight">最短ボディメイク</span>
+            </h1>
+            <p class="hero-subtitle">
+                科学的根拠に基づいた8週間集中プログラム｜あなたの限界を、数値で超える
+            </p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">WEEKS PROGRAM</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">97%</div>
+                    <div class="stat-label">SUCCESS RATE</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">-12kg</div>
+                    <div class="stat-label">AVG. FAT LOSS</div>
+                </div>
+            </div>
+            <div class="cta-group">
+                <a href="contact.html" class="btn btn-primary">無料カウンセリング予約</a>
+                <a href="program.html" class="btn btn-secondary">プログラム詳細</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2 class="section-title">WHY APEX?</h2>
+        <p class="section-subtitle">
+            すべてのトレーニングに明確な根拠を。時間を無駄にしない、結果重視のアプローチ
+        </p>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3 class="feature-title">データドリブン</h3>
+                <p class="feature-description">
+                    体組成・代謝・パフォーマンスを週次で計測。数値の変化を可視化し、プログラムを最適化します。感覚ではなく、データが全てを語ります。
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3 class="feature-title">短期集中型</h3>
+                <p class="feature-description">
+                    8週間という期限を設定することで、最大限の集中力とモチベーションを引き出します。ビジネスパーソンの限られた時間を最大効率で活用。
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3 class="feature-title">個別最適化</h3>
+                <p class="feature-description">
+                    初回の詳細なアセスメントから、あなただけのプログラムを設計。遺伝的素質、生活習慣、目標に基づいた完全カスタマイズ。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Program Section -->
+    <section class="program" id="program">
+        <div class="program-container">
+            <div class="program-image"></div>
+            <div class="program-content">
+                <h2>8週間で<br>人生が変わる</h2>
+                <p>
+                    APEXの8週間プログラムは、科学的根拠に基づいた栄養管理とトレーニングの完璧な組み合わせ。週2回のパーソナルセッション、毎日の食事フィードバック、そして定期的な進捗測定で、確実に結果を出します。
+                </p>
+                <ul class="program-features">
+                    <li>週2回のパーソナルトレーニング（60分/回）</li>
+                    <li>毎日の食事フィードバック（LINEサポート）</li>
+                    <li>週次の体組成測定とデータ分析</li>
+                    <li>個別カスタマイズされたトレーニングメニュー</li>
+                    <li>サプリメント・栄養補助食品のアドバイス</li>
+                    <li>卒業後の継続サポートプラン</li>
+                </ul>
+                <a href="program.html" class="btn btn-primary">プログラム詳細を見る</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results" id="results">
+        <h2 class="section-title">PROVEN RESULTS</h2>
+        <p class="section-subtitle">
+            数字は嘘をつかない。クライアントの平均実績データ
+        </p>
+        <div class="results-grid">
+            <div class="result-card">
+                <div class="result-metric">-12kg</div>
+                <div class="result-label">平均体脂肪減少</div>
+            </div>
+            <div class="result-card">
+                <div class="result-metric">+3.5kg</div>
+                <div class="result-label">平均筋肉量増加</div>
+            </div>
+            <div class="result-card">
+                <div class="result-metric">-8%</div>
+                <div class="result-label">平均体脂肪率減少</div>
+            </div>
+            <div class="result-card">
+                <div class="result-metric">97%</div>
+                <div class="result-label">目標達成率</div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 4rem;">
+            <a href="results.html" class="btn btn-secondary">詳しい実績を見る</a>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <h2 class="section-title">INVESTMENT</h2>
+        <p class="section-subtitle">
+            あなたの人生への投資。3つのプランから選択可能
+        </p>
+        <div class="pricing-container">
+            <div class="pricing-card">
+                <h3 class="pricing-title">STANDARD</h3>
+                <div class="pricing-price">¥198,000</div>
+                <div class="pricing-period">8週間プログラム</div>
+                <ul class="pricing-features">
+                    <li>週2回トレーニング（計16回）</li>
+                    <li>食事管理サポート</li>
+                    <li>体組成測定（週1回）</li>
+                    <li>LINEサポート（平日のみ）</li>
+                </ul>
+                <a href="pricing.html" class="btn btn-secondary" style="width: 100%; text-align: center; display: block;">詳細を見る</a>
+            </div>
+            <div class="pricing-card featured">
+                <h3 class="pricing-title">PREMIUM</h3>
+                <div class="pricing-price">¥298,000</div>
+                <div class="pricing-period">8週間プログラム</div>
+                <ul class="pricing-features">
+                    <li>週2回トレーニング（計16回）</li>
+                    <li>パーソナル食事管理</li>
+                    <li>体組成測定（週2回）</li>
+                    <li>24時間LINEサポート</li>
+                    <li>サプリメント提供</li>
+                    <li>卒業後1ヶ月サポート</li>
+                </ul>
+                <a href="contact.html" class="btn btn-primary" style="width: 100%; text-align: center; display: block;">今すぐ始める</a>
+            </div>
+            <div class="pricing-card">
+                <h3 class="pricing-title">ELITE</h3>
+                <div class="pricing-price">¥448,000</div>
+                <div class="pricing-period">8週間プログラム</div>
+                <ul class="pricing-features">
+                    <li>週3回トレーニング（計24回）</li>
+                    <li>専属栄養士による食事管理</li>
+                    <li>体組成測定（毎回）</li>
+                    <li>24時間専属サポート</li>
+                    <li>プレミアムサプリメント</li>
+                    <li>卒業後3ヶ月サポート</li>
+                    <li>遺伝子検査・血液検査</li>
+                </ul>
+                <a href="pricing.html" class="btn btn-secondary" style="width: 100%; text-align: center; display: block;">詳細を見る</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta" id="contact">
+        <h2>あなたの限界を<br>科学で超える</h2>
+        <p>
+            無料カウンセリングでは、詳細なアセスメントとプログラムのご説明を行います。<br>
+            まずは一歩を踏み出してみませんか？
+        </p>
+        <a href="contact.html" class="btn btn-primary">無料カウンセリングを予約</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 APEX PERFORMANCE. All rights reserved.</p>
+            <p>〒150-0001 東京都渋谷区神宮前1-1-1 | TEL: 03-1234-5678</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll-triggered animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 1s ease-out forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .result-card, .pricing-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

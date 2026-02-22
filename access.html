@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>アクセス・施設 | APEX PERFORMANCE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="common-styles.css">
+    <style>
+        .access-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.2) 0%, rgba(0, 212, 255, 0.2) 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3rem;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .access-info h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+        }
+
+        .info-item {
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .info-label {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--accent-green);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .info-value {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .facility-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .facility-card {
+            background: var(--secondary-dark);
+            padding: 3rem 2.5rem;
+            border: 1px solid rgba(0, 255, 136, 0.1);
+        }
+
+        .facility-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .facility-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .facility-description {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .facility-images {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .facility-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.2) 0%, rgba(0, 212, 255, 0.2) 100%);
+            position: relative;
+        }
+
+        .facility-image::after {
+            content: attr(data-label);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem;
+            background: rgba(10, 10, 10, 0.8);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .access-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .facility-images {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">APEX PERFORMANCE</a>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="program.html">PROGRAM</a></li>
+                <li><a href="trainers.html">TRAINERS</a></li>
+                <li><a href="pricing.html">PRICING</a></li>
+                <li><a href="results.html">RESULTS</a></li>
+                <li><a href="access.html" class="active">ACCESS</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1 class="page-title">ACCESS & FACILITY</h1>
+        <p class="page-subtitle">都心の好立地。表参道駅徒歩5分、<br>通いやすさにもこだわりました。</p>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <div class="access-grid">
+                <div class="map-container">
+                    MAP
+                </div>
+                <div class="access-info">
+                    <h3>アクセス情報</h3>
+                    <div class="info-item">
+                        <div class="info-label">住所</div>
+                        <div class="info-value">
+                            〒150-0001<br>
+                            東京都渋谷区神宮前1-1-1 APEXビル3F
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">最寄り駅</div>
+                        <div class="info-value">
+                            東京メトロ銀座線・千代田線・半蔵門線<br>
+                            「表参道駅」A2出口より徒歩5分
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">営業時間</div>
+                        <div class="info-value">
+                            平日：7:00 - 23:00<br>
+                            土日祝：9:00 - 21:00<br>
+                            定休日：年末年始
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">電話番号</div>
+                        <div class="info-value">
+                            TEL: 03-1234-5678<br>
+                            （受付時間：営業時間内）
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">駐車場</div>
+                        <div class="info-value">
+                            提携駐車場あり（2時間無料）<br>
+                            ビル地下駐車場をご利用ください
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section alt">
+        <div class="container">
+            <h2 class="section-title">FACILITIES</h2>
+            <p class="section-subtitle">
+                最新設備と快適な空間で、最高のトレーニング体験を
+            </p>
+
+            <div class="facility-grid">
+                <div class="facility-card">
+                    <div class="facility-icon">🏋️</div>
+                    <h3 class="facility-title">トレーニングルーム</h3>
+                    <p class="facility-description">
+                        完全個室のパーソナルルーム5室。最新のフリーウェイト、マシン、ファンクショナルトレーニング機器を完備。プライバシーを保ちながら集中してトレーニングできます。
+                    </p>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon">🚿</div>
+                    <h3 class="facility-title">シャワー・更衣室</h3>
+                    <p class="facility-description">
+                        清潔で広々としたシャワールーム、パウダールーム完備。タオル、シャンプー、ボディソープ、ドライヤー等のアメニティも充実。仕事帰りでも安心です。
+                    </p>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon">📊</div>
+                    <h3 class="facility-title">測定ルーム</h3>
+                    <p class="facility-description">
+                        InBody770を使用した高精度な体組成測定室。体重、体脂肪率、筋肉量、基礎代謝など詳細なデータを定期的に測定し、進捗を可視化します。
+                    </p>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon">☕</div>
+                    <h3 class="facility-title">ラウンジ</h3>
+                    <p class="facility-description">
+                        トレーニング前後にゆっくりできるラウンジスペース。プロテインドリンク、BCAA、ミネラルウォーターを無料でご提供。Wi-Fi完備で仕事もできます。
+                    </p>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon">👕</div>
+                    <h3 class="facility-title">レンタル品</h3>
+                    <p class="facility-description">
+                        トレーニングウェア（上下）、シューズ、タオルを無料レンタル。手ぶらで来館できるので、仕事帰りやお出かけついでにも通いやすい環境です。
+                    </p>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon">🔐</div>
+                    <h3 class="facility-title">セキュリティ</h3>
+                    <p class="facility-description">
+                        会員専用カードキーシステムで、セキュリティも万全。個別ロッカー完備で貴重品も安心して保管できます。
+                    </p>
+                </div>
+            </div>
+
+            <div class="facility-images">
+                <div class="facility-image" data-label="トレーニングルーム"></div>
+                <div class="facility-image" data-label="シャワー・更衣室"></div>
+                <div class="facility-image" data-label="ラウンジスペース"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container" style="text-align: center;">
+            <h2 class="section-title">VISIT US</h2>
+            <p class="section-subtitle" style="margin-bottom: 3rem;">
+                施設見学も随時受付中。まずはお気軽にお問い合わせください
+            </p>
+            <a href="contact.html" class="btn btn-primary">無料カウンセリング予約</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>APEX PERFORMANCE</h3>
+                <p>科学的アプローチで最短ボディメイクを実現するパーソナルジム。20-30代のビジネスパーソンに選ばれています。</p>
+            </div>
+            <div class="footer-section">
+                <h3>PAGES</h3>
+                <a href="program.html">プログラム</a>
+                <a href="trainers.html">トレーナー</a>
+                <a href="pricing.html">料金プラン</a>
+                <a href="results.html">実績</a>
+            </div>
+            <div class="footer-section">
+                <h3>INFO</h3>
+                <a href="access.html">アクセス</a>
+                <a href="faq.html">よくある質問</a>
+                <a href="contact.html">お問い合わせ</a>
+            </div>
+            <div class="footer-section">
+                <h3>CONTACT</h3>
+                <p>〒150-0001<br>東京都渋谷区神宮前1-1-1</p>
+                <p>TEL: 03-1234-5678</p>
+                <p>営業時間: 7:00-23:00</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 APEX PERFORMANCE. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

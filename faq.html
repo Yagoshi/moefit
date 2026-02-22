@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>よくある質問 | APEX PERFORMANCE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="common-styles.css">
+    <style>
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-category {
+            margin-bottom: 5rem;
+        }
+
+        .faq-category-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            letter-spacing: 3px;
+            text-align: center;
+            color: var(--accent-green);
+        }
+
+        .faq-item {
+            background: var(--secondary-dark);
+            border: 1px solid rgba(0, 255, 136, 0.1);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 2rem 2.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: rgba(0, 255, 136, 0.05);
+        }
+
+        .faq-question h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            flex: 1;
+            padding-right: 2rem;
+        }
+
+        .faq-icon {
+            font-size: 1.5rem;
+            color: var(--accent-green);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+
+        .faq-answer-content {
+            padding: 0 2.5rem 2rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .faq-answer-content ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .faq-answer-content ul li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .faq-answer-content ul li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-green);
+        }
+
+        .contact-cta {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.1) 0%, rgba(0, 212, 255, 0.1) 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-top: 5rem;
+        }
+
+        .contact-cta h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 3px;
+        }
+
+        .contact-cta p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">APEX PERFORMANCE</a>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="program.html">PROGRAM</a></li>
+                <li><a href="trainers.html">TRAINERS</a></li>
+                <li><a href="pricing.html">PRICING</a></li>
+                <li><a href="results.html">RESULTS</a></li>
+                <li><a href="access.html">ACCESS</a></li>
+                <li><a href="faq.html" class="active">FAQ</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1 class="page-title">FAQ</h1>
+        <p class="page-subtitle">よくいただくご質問をまとめました。<br>他にご不明点があればお気軽にお問い合わせください。</p>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <div class="faq-container">
+                <!-- プログラムについて -->
+                <div class="faq-category">
+                    <h2 class="faq-category-title">プログラムについて</h2>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <h3>本当に8週間で結果が出ますか？</h3>
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                はい、これまでの実績では97%の方が目標を達成されています。個人差はありますが、平均で体脂肪-12kg、筋肉量+3.5kgという結果が出ています。科学的根拠に基づいたプログラム設計と、週2回のパーソナルトレーニング、毎日の食事管理により、短期間でも確実に結果を出すことができます。
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <h3>運動初心者でも大丈夫ですか？</h3>
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                もちろん大丈夫です。APEXのクライアントの約60%が運動初心者からスタートされています。初回のアセスメントで現在の体力レベルを確認し、一人ひとりに合わせたプログラムを設計します。経験豊富なトレーナーが丁寧に指導しますので、安心してご参加ください。
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <h3>週2回のトレーニングで効果が出るのですか？</h3>
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                はい、週2回60分のトレーニングで十分な効果が期待できます。重要なのは頻度よりも「質」と「食事管理」です。効率的なトレーニングプログラムと、毎日の食事フィードバックにより、トレーニング日以外も脂肪燃焼と筋肉合成が進みます。また、自宅でできる簡単なエクササイズもお伝えします。
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <h3>リバウンドしませんか？</h3>
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                APEXでは、単なる減量ではなく「習慣化」を重視しています。8週間で正しい食事管理とトレーニング方法を身につけ、卒業後も継続できるノウハウをお伝えします。また、卒業後のフォローアッププランもご用意しており、リバウンド率は5%以下に抑えられています。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 料金・システムについて -->
+                <div class="faq-category">
+                    <h2 class="faq-category-title">料金・システムについて</h2>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <h3>料金プランの違いは何ですか？</h3>
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                主な違いは以下の通りです：
+                                <ul>
+                                    <li>STANDARD: 週2回トレーニング、基本的な食事管理、週1回の測定</li>
+                                    <li>PREMIUM（人気）: 週2回トレーニング、パーソナル栄養管理、週2回測定、サプリ提供、卒業後1ヶ月サポート</li>
+                                    <li>ELITE: 週3回トレーニング、専属栄養士、毎回測定、遺伝子検査、卒業後3ヶ月サポート</li>
+                                </ul>
+                                無料カウンセリングで、あなたの目標に最適なプランをご提案します。
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <h3>分割払いは可能ですか？</h3>
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                はい、最大24回払いまで対応しております。クレジットカードの分割払い、または提携ローン会社をご利用いただけます。月々のお支払い例：PREMIUMプラン（298,000円）の場合、12回払いで月々約25,000円となります。詳細はカウンセリング時にご相談ください。
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <h3>返金保証はありますか？</h3>
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                はい、プログラム開始から30日以内であれば、理由を問わず全額返金いたします。ただし、返金は開始日から30日以内のお申し出に限ります。私たちはサービスの品質に絶対的な自信を持っていますが、万が一ご満足いただけない場合は遠慮なくお申し出ください。
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <h3>途中で退会できますか？</h3>
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                8週間プログラムは基本的に途中退会はできませんが、やむを得ない事情（転勤、病気など）の場合はご相談ください。ただし、30日間全額返金保証期間内であれば、理由を問わず返金対応いたします。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 通い方について -->
+                <div class="faq-category">
+                    <h2 class="faq-category-title">通い方について</h2>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <h3>仕事帰りに手ぶらで通えますか？</h3>
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                はい、完全に手ぶらで通えます。トレーニングウェア（上下）、シューズ、タオルは全て無料レンタルをご用意しています。シャワールーム、パウダールームも完備しており、シャンプー、ボディソープ、ドライヤーなどのアメニティも充実しています。
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <h3>予約の取りやすさはどうですか？</h3>
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                完全予約制で、専用アプリから24時間予約が可能です。早朝7時から夜23時まで営業しているため、お仕事の前後に合わせて予約できます。週2回の固定スケジュールも可能ですし、毎回都度予約することもできます。人気の時間帯（平日夜19-21時）は早めの予約をおすすめします。
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <h3>予約のキャンセル・変更は可能ですか？</h3>
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                前日18時までであれば、無料でキャンセル・変更が可能です。それ以降のキャンセルは1回分消化となりますので、ご注意ください。急な仕事や体調不良の際は、できるだけ早くご連絡ください。
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <h3>トレーナーの指名はできますか？</h3>
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                ELITEプランでは専属トレーナーの指名が可能です。STANDARD・PREMIUMプランでは、基本的に同じトレーナーが担当しますが、確約はできません。ただし、無料カウンセリング時に希望をお伝えいただければ、できる限り考慮いたします。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 食事管理について -->
+                <div class="faq-category">
+                    <h2 class="faq-category-title">食事管理について</h2>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <h3>厳しい食事制限はありますか？</h3>
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                APEXでは「食べない」ではなく「正しく食べる」ことを重視しています。極端な糖質制限や断食は行わず、バランスの取れた食事で健康的に痩せることを目指します。外食やコンビニでの選択方法もアドバイスしますので、ビジネスパーソンでも無理なく続けられます。
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <h3>食事の報告はどのように行いますか？</h3>
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                LINEで毎食の写真を送っていただきます。トレーナーが内容を確認し、改善点やアドバイスをフィードバックします。PREMIUMプラン以上では24時間対応しており、夜遅い食事や外食前の相談もリアルタイムで可能です。
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <h3>お酒は飲めますか？</h3>
+                            <span class="faq-icon">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                完全にNGではありませんが、8週間のプログラム期間中は控えることをおすすめします。どうしても飲む必要がある場合は、蒸留酒（焼酎、ウイスキーなど）を少量にし、おつまみの選び方も工夫すれば影響を最小限に抑えられます。具体的なアドバイスはトレーナーにご相談ください。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-cta">
+                <h3>他にご質問はありますか？</h3>
+                <p>無料カウンセリングで、どんな些細なことでもお答えします。<br>お気軽にお問い合わせください。</p>
+                <a href="contact.html" class="btn btn-primary">無料カウンセリング予約</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>APEX PERFORMANCE</h3>
+                <p>科学的アプローチで最短ボディメイクを実現するパーソナルジム。20-30代のビジネスパーソンに選ばれています。</p>
+            </div>
+            <div class="footer-section">
+                <h3>PAGES</h3>
+                <a href="program.html">プログラム</a>
+                <a href="trainers.html">トレーナー</a>
+                <a href="pricing.html">料金プラン</a>
+                <a href="results.html">実績</a>
+            </div>
+            <div class="footer-section">
+                <h3>INFO</h3>
+                <a href="access.html">アクセス</a>
+                <a href="faq.html">よくある質問</a>
+                <a href="contact.html">お問い合わせ</a>
+            </div>
+            <div class="footer-section">
+                <h3>CONTACT</h3>
+                <p>〒150-0001<br>東京都渋谷区神宮前1-1-1</p>
+                <p>TEL: 03-1234-5678</p>
+                <p>営業時間: 7:00-23:00</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 APEX PERFORMANCE. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        function toggleFaq(element) {
+            const faqItem = element.parentElement;
+            const isActive = faqItem.classList.contains('active');
+            
+            // Close all FAQ items
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Open clicked item if it wasn't active
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>

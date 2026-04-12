@@ -3,201 +3,359 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>お問い合わせ | APEX PERFORMANCE</title>
+    <title>無料カウンセリング予約 | M O E K I</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="common-styles.css">
     <style>
-        .contact-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 5rem;
-            align-items: start;
+        :root {
+            --primary-dark: #0a0a0a;
+            --secondary-dark: #1a1a1a;
+            --accent-green: #00ff88;
+            --accent-orange: #ff6b35;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --gradient-primary: linear-gradient(135deg, #00ff88 0%, #00d4ff 100%);
         }
 
-        .contact-info h3 {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 2rem;
-            margin-bottom: 2rem;
-            letter-spacing: 2px;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-        .info-item {
-            padding: 1.5rem 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .info-label {
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            color: var(--accent-green);
-            font-size: 0.9rem;
-            letter-spacing: 1px;
-        }
-
-        .info-value {
-            color: var(--text-secondary);
-            line-height: 1.8;
-        }
-
-        .contact-form {
-            background: var(--secondary-dark);
-            padding: 3rem;
-            border: 1px solid rgba(0, 255, 136, 0.1);
-        }
-
-        .contact-form h3 {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 2rem;
-            margin-bottom: 2rem;
-            letter-spacing: 2px;
-        }
-
-        .form-group {
-            margin-bottom: 2rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.8rem;
-            font-weight: 600;
-            font-size: 0.9rem;
-            letter-spacing: 1px;
-        }
-
-        .form-group label .required {
-            color: var(--accent-orange);
-            margin-left: 0.3rem;
-        }
-
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            width: 100%;
-            padding: 1rem 1.5rem;
-            background: var(--primary-dark);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--primary-dark);
             color: var(--text-primary);
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-        }
-
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--accent-green);
-        }
-
-        .form-group textarea {
-            min-height: 150px;
-            resize: vertical;
-        }
-
-        .form-group select {
-            cursor: pointer;
-        }
-
-        .form-submit {
-            width: 100%;
-            padding: 1.5rem;
-            background: var(--accent-green);
-            color: var(--primary-dark);
-            border: none;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .form-submit:hover {
-            background: var(--text-primary);
-            transform: translateY(-2px);
-        }
-
-        .form-note {
-            margin-top: 1rem;
-            font-size: 0.85rem;
-            color: var(--text-secondary);
+            overflow-x: hidden;
             line-height: 1.6;
         }
 
-        .counseling-flow {
-            margin-top: 5rem;
-            padding: 4rem 3rem;
-            background: var(--secondary-dark);
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 255, 136, 0.1);
         }
 
-        .counseling-flow h3 {
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
             font-family: 'Bebas Neue', sans-serif;
-            font-size: 2.5rem;
-            text-align: center;
-            margin-bottom: 3rem;
+            font-size: 2rem;
             letter-spacing: 3px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
         }
 
-        .flow-steps {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
         }
 
-        .flow-step {
-            text-align: center;
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
             position: relative;
         }
 
-        .flow-step::after {
-            content: '→';
+        .nav-links a::after {
+            content: '';
             position: absolute;
-            right: -1rem;
-            top: 1.5rem;
-            font-size: 2rem;
-            color: var(--accent-green);
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-green);
+            transition: width 0.3s ease;
         }
 
-        .flow-step:last-child::after {
-            display: none;
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--text-primary);
         }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--accent-green);
+            transition: all 0.3s ease;
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 12rem 5% 8rem;
+            background: 
+                linear-gradient(135deg, rgba(0, 255, 136, 0.1) 0%, rgba(0, 212, 255, 0.1) 100%),
+                var(--secondary-dark);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .page-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3rem, 6vw, 5rem);
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+
+        /* Section */
+        .section {
+            padding: 8rem 5%;
+        }
+
+        .section.alt {
+            background: var(--secondary-dark);
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            text-align: center;
+            margin-bottom: 1rem;
+            letter-spacing: 4px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 5rem;
+            font-size: 1.1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Contact Info Grid */
+        .contact-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 6rem;
+        }
+
+        .contact-info-card {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.05) 0%, rgba(0, 212, 255, 0.05) 100%);
+            padding: 3rem 2rem;
+            border: 1px solid rgba(0, 255, 136, 0.1);
+            text-align: center;
+            transition: all 0.4s ease;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        .contact-info-card:nth-child(1) { animation-delay: 0.2s; }
+        .contact-info-card:nth-child(2) { animation-delay: 0.3s; }
+        .contact-info-card:nth-child(3) { animation-delay: 0.4s; }
+
+        .contact-info-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-green);
+        }
+
+        .contact-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info-card h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .contact-info-card p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .contact-info-card a {
+            color: var(--accent-green);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .contact-info-card a:hover {
+            color: var(--text-primary);
+        }
+
+        /* Calendly Container */
+        .calendly-container {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.05) 0%, rgba(0, 212, 255, 0.05) 100%);
+            padding: 3rem;
+            border: 1px solid rgba(0, 255, 136, 0.1);
+            border-radius: 0;
+            margin-top: 4rem;
+        }
+
+        .calendly-note {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        /* Process Steps */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 5rem;
+        }
+
+        .process-step {
+            text-align: center;
+            position: relative;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        .process-step:nth-child(1) { animation-delay: 0.2s; }
+        .process-step:nth-child(2) { animation-delay: 0.3s; }
+        .process-step:nth-child(3) { animation-delay: 0.4s; }
+        .process-step:nth-child(4) { animation-delay: 0.5s; }
+        .process-step:nth-child(5) { animation-delay: 0.6s; }
 
         .step-number {
-            width: 60px;
-            height: 60px;
+            width: 80px;
+            height: 80px;
             margin: 0 auto 1.5rem;
-            border-radius: 50%;
             background: var(--accent-green);
             color: var(--primary-dark);
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             font-family: 'Bebas Neue', sans-serif;
-            font-size: 2rem;
+            font-size: 2.5rem;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
         }
 
-        .step-title {
-            font-weight: 700;
+        .process-step h4 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.3rem;
             margin-bottom: 0.5rem;
-            font-size: 1.1rem;
+            letter-spacing: 1px;
         }
 
-        .step-description {
+        .process-step p {
             color: var(--text-secondary);
             font-size: 0.9rem;
-            line-height: 1.6;
         }
 
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 1px solid rgba(0, 255, 136, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
         @media (max-width: 768px) {
-            .contact-container {
-                grid-template-columns: 1fr;
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(10, 10, 10, 0.98);
+                flex-direction: column;
+                padding: 2rem 5%;
+                gap: 1.5rem;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .menu-toggle {
+                display: flex;
             }
 
-            .flow-step::after {
-                display: none;
+            .calendly-container {
+                padding: 1.5rem;
             }
         }
     </style>
@@ -226,202 +384,123 @@
 
     <div class="page-header">
         <h1 class="page-title">CONTACT</h1>
-        <p class="page-subtitle">無料カウンセリング予約・お問い合わせはこちらから。<br>24時間以内にご返信いたします。</p>
+        <p class="page-subtitle">まずは無料カウンセリングから。<br>あなたの目標達成への第一歩を踏み出しましょう。</p>
     </div>
 
     <section class="section">
         <div class="container">
-            <div class="contact-container">
-                <div class="contact-info">
-                    <h3>お問い合わせ先</h3>
-                    <div class="info-item">
-                        <div class="info-label">電話</div>
-                        <div class="info-value">
-                            TEL: 03-1234-5678<br>
-                            受付時間: 7:00 - 23:00（年中無休）
-                        </div>
-                    </div>
-                    <div class="info-item">
-                        <div class="info-label">メール</div>
-                        <div class="info-value">
-                            contact@apex-performance.jp<br>
-                            24時間受付・24時間以内に返信
-                        </div>
-                    </div>
-                    <div class="info-item">
-                        <div class="info-label">所在地</div>
-                        <div class="info-value">
-                            〒150-0001<br>
-                            東京都渋谷区神宮前1-1-1 APEXビル3F<br>
-                            東京メトロ表参道駅 A2出口より徒歩5分
-                        </div>
-                    </div>
-                    <div class="info-item">
-                        <div class="info-label">営業時間</div>
-                        <div class="info-value">
-                            平日: 7:00 - 23:00<br>
-                            土日祝: 9:00 - 21:00<br>
-                            定休日: 年末年始
-                        </div>
-                    </div>
-                    <div class="info-item">
-                        <div class="info-label">LINE公式アカウント</div>
-                        <div class="info-value">
-                            @apex-performance<br>
-                            LINEからのお問い合わせも可能です
-                        </div>
-                    </div>
+            <h2 class="section-title">GET IN TOUCH</h2>
+            <p class="section-subtitle">
+                お気軽にお問い合わせください
+            </p>
+
+            <div class="contact-info-grid">
+                <div class="contact-info-card">
+                    <div class="contact-icon">📍</div>
+                    <h3>ADDRESS</h3>
+                    <p>
+                        〒150-0001<br>
+                        東京都渋谷区神宮前1-1-1<br>
+                        表参道駅より徒歩5分
+                    </p>
                 </div>
 
-                <div class="contact-form">
-                    <h3>無料カウンセリング予約</h3>
-                    <form id="contactForm" onsubmit="handleSubmit(event)">
-                        <div class="form-group">
-                            <label>お名前<span class="required">*</span></label>
-                            <input type="text" name="name" required placeholder="山田 太郎">
-                        </div>
-
-                        <div class="form-group">
-                            <label>ふりがな<span class="required">*</span></label>
-                            <input type="text" name="kana" required placeholder="やまだ たろう">
-                        </div>
-
-                        <div class="form-group">
-                            <label>メールアドレス<span class="required">*</span></label>
-                            <input type="email" name="email" required placeholder="example@email.com">
-                        </div>
-
-                        <div class="form-group">
-                            <label>電話番号<span class="required">*</span></label>
-                            <input type="tel" name="phone" required placeholder="090-1234-5678">
-                        </div>
-
-                        <div class="form-group">
-                            <label>年齢</label>
-                            <select name="age">
-                                <option value="">選択してください</option>
-                                <option value="20未満">20歳未満</option>
-                                <option value="20-24">20-24歳</option>
-                                <option value="25-29">25-29歳</option>
-                                <option value="30-34">30-34歳</option>
-                                <option value="35-39">35-39歳</option>
-                                <option value="40-44">40-44歳</option>
-                                <option value="45以上">45歳以上</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label>お問い合わせ種別<span class="required">*</span></label>
-                            <select name="type" required>
-                                <option value="">選択してください</option>
-                                <option value="無料カウンセリング予約">無料カウンセリング予約</option>
-                                <option value="プログラム詳細の質問">プログラム詳細の質問</option>
-                                <option value="料金について">料金について</option>
-                                <option value="施設見学希望">施設見学希望</option>
-                                <option value="その他">その他</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label>ご希望の連絡方法</label>
-                            <select name="contact-method">
-                                <option value="">選択してください</option>
-                                <option value="メール">メール</option>
-                                <option value="電話">電話</option>
-                                <option value="LINE">LINE</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label>ご質問・ご要望</label>
-                            <textarea name="message" placeholder="ご自由にご記入ください"></textarea>
-                        </div>
-
-                        <button type="submit" class="form-submit">送信する</button>
-
-                        <p class="form-note">
-                            ※送信いただいた個人情報は、お問い合わせ対応およびサービスのご案内のみに使用いたします。<br>
-                            ※24時間以内にご返信いたします。3営業日以内に返信がない場合は、お手数ですがお電話にてご連絡ください。
-                        </p>
-                    </form>
+                <div class="contact-info-card">
+                    <div class="contact-icon">📞</div>
+                    <h3>PHONE</h3>
+                    <p>
+                        <a href="tel:03-1234-5678">03-1234-5678</a><br>
+                        受付時間: 9:00-22:00<br>
+                        年中無休
+                    </p>
                 </div>
-            </div>
 
-            <div class="counseling-flow">
-                <h3>無料カウンセリングの流れ</h3>
-                <div class="flow-steps">
-                    <div class="flow-step">
-                        <div class="step-number">1</div>
-                        <h4 class="step-title">ご予約</h4>
-                        <p class="step-description">フォームまたは電話でご予約ください</p>
-                    </div>
-                    <div class="flow-step">
-                        <div class="step-number">2</div>
-                        <h4 class="step-title">ヒアリング</h4>
-                        <p class="step-description">目標や悩みを詳しくお伺いします（30分）</p>
-                    </div>
-                    <div class="flow-step">
-                        <div class="step-number">3</div>
-                        <h4 class="step-title">体組成測定</h4>
-                        <p class="step-description">InBodyで現状を正確に把握（15分）</p>
-                    </div>
-                    <div class="flow-step">
-                        <div class="step-number">4</div>
-                        <h4 class="step-title">プラン提案</h4>
-                        <p class="step-description">最適なプログラムをご提案（30分）</p>
-                    </div>
-                    <div class="flow-step">
-                        <div class="step-number">5</div>
-                        <h4 class="step-title">施設見学</h4>
-                        <p class="step-description">トレーニング環境をご覧いただけます（15分）</p>
-                    </div>
+                <div class="contact-info-card">
+                    <div class="contact-icon">✉️</div>
+                    <h3>EMAIL</h3>
+                    <p>
+                        <a href="mailto:info@apex-performance.jp">info@apex-performance.jp</a><br>
+                        24時間受付<br>
+                        返信: 24時間以内
+                    </p>
                 </div>
             </div>
         </div>
     </section>
 
     <section class="section alt">
-        <div class="container" style="text-align: center;">
-            <h2 class="section-title">TAKE THE FIRST STEP</h2>
-            <p class="section-subtitle" style="margin-bottom: 3rem;">
-                あなたの変化は、この一歩から始まります。<br>
-                まずは無料カウンセリングで、あなたの目標をお聞かせください。
+        <div class="container">
+            <h2 class="section-title">無料カウンセリング予約</h2>
+            <p class="section-subtitle">
+                ご都合の良い日時をお選びください（所要時間：60分）
             </p>
-            <div style="display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
-                <a href="tel:03-1234-5678" class="btn btn-primary">電話で予約する</a>
-                <a href="#contactForm" class="btn btn-secondary">フォームで予約する</a>
+
+            <div class="calendly-container">
+                <div class="calendly-note">
+                    ⚠️ <strong>Calendly設定手順：</strong><br>
+                    下記の「YOUR_CALENDLY_USERNAME」を、実際のCalendlyユーザー名に置き換えてください。<br>
+                    詳細な設定手順は、このページの下部をご覧ください。
+                </div>
+
+                <!-- ここにCalendlyを埋め込み -->
+                <!-- 👇 この部分を実際のCalendly URLに置き換えてください -->
+                <div class="calendly-inline-widget" 
+                     data-url="https://calendly.com/souta-7soccer/meet-with-me"
+                     style="min-width:320px;height:700px;">
+                </div>
+                <script type="text/javascript" 
+                        src="https://assets.calendly.com/assets/external/widget.js" 
+                        async>
+                </script>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">CONSULTATION FLOW</h2>
+            <p class="section-subtitle">
+                無料カウンセリングの流れ
+            </p>
+
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h4>ご予約</h4>
+                    <p>上記フォームから<br>日時を選択</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h4>確認メール</h4>
+                    <p>予約確定の<br>自動メール送信</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h4>ご来館</h4>
+                    <p>予約日時に<br>APEXへお越しください</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h4>カウンセリング</h4>
+                    <p>目標・体質を<br>詳しくヒアリング</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">5</div>
+                    <h4>プラン提案</h4>
+                    <p>最適なプログラムを<br>ご提案</p>
+                </div>
             </div>
         </div>
     </section>
 
     <footer>
-        <div class="footer-container">
-            <div class="footer-section">
-                <h3>APEX PERFORMANCE</h3>
-                <p>科学的アプローチで最短ボディメイクを実現するパーソナルジム。20-30代のビジネスパーソンに選ばれています。</p>
-            </div>
-            <div class="footer-section">
-                <h3>PAGES</h3>
-                <a href="program.html">プログラム</a>
-                <a href="trainers.html">トレーナー</a>
-                <a href="pricing.html">料金プラン</a>
-                <a href="results.html">実績</a>
-            </div>
-            <div class="footer-section">
-                <h3>INFO</h3>
-                <a href="access.html">アクセス</a>
-                <a href="faq.html">よくある質問</a>
-                <a href="contact.html">お問い合わせ</a>
-            </div>
-            <div class="footer-section">
-                <h3>CONTACT</h3>
-                <p>〒150-0001<br>東京都渋谷区神宮前1-1-1</p>
-                <p>TEL: 03-1234-5678</p>
-                <p>営業時間: 7:00-23:00</p>
-            </div>
-        </div>
-        <div class="footer-bottom">
+        <div class="footer-content">
             <p>&copy; 2024 APEX PERFORMANCE. All rights reserved.</p>
+            <p>〒150-0001 東京都渋谷区神宮前1-1-1 | TEL: 03-1234-5678</p>
         </div>
     </footer>
 
@@ -430,22 +509,6 @@
             const navLinks = document.getElementById('navLinks');
             navLinks.classList.toggle('active');
         }
-
-        function handleSubmit(event) {
-            event.preventDefault();
-            alert('デモサイトのため、実際の送信は行われません。\n本番環境では、フォームデータがサーバーに送信されます。');
-            return false;
-        }
-
-        // Smooth scroll to form
-        document.querySelectorAll('a[href="#contactForm"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector('#contactForm').scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
     </script>
 </body>
 </html>
